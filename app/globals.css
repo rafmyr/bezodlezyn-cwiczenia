@@ -1,0 +1,438 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-border: var(--warning-border);
+  --color-duty-due: var(--duty-due);
+  --color-duty-due-foreground: var(--duty-due-foreground);
+  --color-duty-due-border: var(--duty-due-border);
+  --color-duty-overdue: var(--duty-overdue);
+  --color-duty-overdue-foreground: var(--duty-overdue-foreground);
+  --color-duty-overdue-border: var(--duty-overdue-border);
+  --color-duty-overdue-strong: var(--duty-overdue-strong);
+  --color-duty-overdue-strong-foreground: var(--duty-overdue-strong-foreground);
+  --color-duty-overdue-strong-border: var(--duty-overdue-strong-border);
+  --color-duty-forbidden: var(--duty-forbidden);
+  --color-duty-forbidden-foreground: var(--duty-forbidden-foreground);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+  --background: oklch(0.985 0.002 250);
+  --foreground: oklch(0.21 0.015 255);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.015 255);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.015 255);
+  --primary: oklch(0.52 0.17 252);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.955 0.004 250);
+  --secondary-foreground: oklch(0.28 0.02 255);
+  --muted: oklch(0.955 0.004 250);
+  --muted-foreground: oklch(0.5 0.015 255);
+  --accent: oklch(0.94 0.03 252);
+  --accent-foreground: oklch(0.4 0.12 252);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.9 0.006 255);
+  --input: oklch(0.9 0.006 255);
+  --ring: oklch(0.52 0.17 252);
+  --warning: oklch(0.96 0.05 95);
+  --warning-foreground: oklch(0.44 0.09 70);
+  --warning-border: oklch(0.83 0.12 90);
+  /* Tryb dyżuru: tło sekcji odliczania. Trzy stopnie pilności, każdy z parą
+     tło + tekst o kontraście powyżej 4.5:1 (kolor nigdy nie jest jedynym
+     nośnikiem informacji, status jest też napisany słowem). */
+  --duty-due: oklch(0.93 0.085 92);
+  --duty-due-foreground: oklch(0.38 0.08 70);
+  --duty-due-border: oklch(0.82 0.12 90);
+  --duty-overdue: oklch(0.91 0.09 55);
+  --duty-overdue-foreground: oklch(0.36 0.12 45);
+  --duty-overdue-border: oklch(0.78 0.14 50);
+  --duty-overdue-strong: oklch(0.88 0.11 28);
+  --duty-overdue-strong-foreground: oklch(0.33 0.15 27);
+  --duty-overdue-strong-border: oklch(0.72 0.17 28);
+  /* Chip "Zakazane" w pasku górnym. Sam kolor --destructive na tle o 10%
+     krycia daje 3,99:1, czyli za mało na tekst; ta para ma 5,59:1 przy tym
+     samym, czerwonym odcieniu. */
+  --duty-forbidden: oklch(0.94 0.05 25);
+  --duty-forbidden-foreground: oklch(0.48 0.21 27.325);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.72 0.14 252);
+  --primary-foreground: oklch(0.16 0.02 255);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.3 0.05 252);
+  --accent-foreground: oklch(0.9 0.05 252);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.72 0.14 252);
+  --warning: oklch(0.3 0.06 90);
+  --warning-foreground: oklch(0.9 0.1 90);
+  --warning-border: oklch(0.5 0.1 90);
+  --duty-due: oklch(0.32 0.06 92);
+  --duty-due-foreground: oklch(0.93 0.1 95);
+  --duty-due-border: oklch(0.52 0.1 90);
+  --duty-overdue: oklch(0.33 0.08 55);
+  --duty-overdue-foreground: oklch(0.94 0.09 70);
+  --duty-overdue-border: oklch(0.55 0.12 55);
+  --duty-overdue-strong: oklch(0.36 0.12 28);
+  --duty-overdue-strong-foreground: oklch(0.95 0.06 35);
+  --duty-overdue-strong-border: oklch(0.6 0.16 28);
+  --duty-forbidden: oklch(0.29 0.06 25);
+  --duty-forbidden-foreground: oklch(0.82 0.12 22);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.72 0.14 252);
+    --primary-foreground: oklch(0.16 0.02 255);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.3 0.05 252);
+    --accent-foreground: oklch(0.9 0.05 252);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.72 0.14 252);
+    --warning: oklch(0.3 0.06 90);
+    --warning-foreground: oklch(0.9 0.1 90);
+    --warning-border: oklch(0.5 0.1 90);
+    --duty-due: oklch(0.32 0.06 92);
+    --duty-due-foreground: oklch(0.93 0.1 95);
+    --duty-due-border: oklch(0.52 0.1 90);
+    --duty-overdue: oklch(0.33 0.08 55);
+    --duty-overdue-foreground: oklch(0.94 0.09 70);
+    --duty-overdue-border: oklch(0.55 0.12 55);
+    --duty-overdue-strong: oklch(0.36 0.12 28);
+    --duty-overdue-strong-foreground: oklch(0.95 0.06 35);
+    --duty-overdue-strong-border: oklch(0.6 0.16 28);
+    --duty-forbidden: oklch(0.29 0.06 25);
+    --duty-forbidden-foreground: oklch(0.82 0.12 22);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* Jeden, wyraźny pierścień fokusu dla klawiatury (2 px + odstęp), zamiast
+     cienkiego domyślnego obrysu przeglądarki (audyt UX, U-10). Elementy,
+     które mają własny ring (przyciski shadcn, pola), zachowują go. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Kafelki wyboru rotacji w karcie startowej planu doby: wciśnięcie o 1%
+   daje odpowiedź na dotyk także wtedy, gdy zmiana tła jest mało widoczna.
+   Ruch jest minimalny i znika, gdy system prosi o ograniczenie animacji. */
+.tile-press:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-press:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Tryb dyżuru: zmiana pozycji przełącza dużą ilustrację na karcie "Teraz".
+   Krótkie rozjaśnienie (240 ms) mówi "to się właśnie zmieniło", zamiast
+   podmieniać obraz bez uprzedzenia. Ruch jest minimalny i wyłączony, gdy
+   system prosi o ograniczenie animacji. */
+.duty-swap {
+  animation: duty-swap-in 240ms ease-out both;
+}
+
+@keyframes duty-swap-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Pasek postępu w pasku statusu: wypełnienie zmienia się co tyknięcie zegara
+   (30 s), więc przejście jest długie i spokojne, a nie skokowe. Skalowanie
+   zamiast szerokości: bez przeliczania układu. */
+.duty-progress {
+  transition: transform 600ms ease-out;
+}
+
+/* Zastępnik dźwięku: gdy przeglądarka nie chce zagrać sygnału (brak Web Audio
+   albo kontekst nigdy nie ruszył), pasek statusu miga kilka razy własnym
+   kolorem. Sygnał nie przepada bez śladu, a ekran nie dostaje nowego koloru. */
+.duty-flash {
+  animation: duty-flash 1s ease-in-out 4;
+}
+
+@keyframes duty-flash {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duty-swap {
+    animation: none;
+  }
+  .duty-progress {
+    transition: none;
+  }
+  /* Bez migania: ta sama informacja jako stała, gruba obwódka paska statusu. */
+  .duty-flash {
+    animation: none;
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+/** Pulsuje obwódka, nie tekst; wolniej niż jeden błysk na sekundę. */
+.duty-alarm-pulse {
+  animation: duty-alarm-pulse 2s ease-in-out infinite;
+}
+
+@keyframes duty-alarm-pulse {
+  0%, 100% { box-shadow: inset 0 0 0 0 var(--duty-overdue-strong-border); }
+  50% { box-shadow: inset 0 0 0 5px var(--duty-overdue-strong-border); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duty-alarm-pulse {
+    animation: none;
+    box-shadow: inset 0 0 0 3px var(--duty-overdue-strong-border);
+  }
+}
+
+/* Widok wydruku: strony A4 renderowane z tych samych danych. */
+.print-page {
+  background: white;
+  color: black;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.12);
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow: hidden;
+  /* Wymuś druk teł tabel (szare nagłówki, wiersze podzielone). */
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Ramka skalowania podglądu: na ekranie kadruje stronę pomniejszoną
+   transformem; w druku nie może ograniczać wymiarów. */
+.scaled-page-frame {
+  overflow: hidden;
+}
+
+/* Sztywna wysokość (nie min-height): podgląd pokazuje dokładnie to, co
+   wyjdzie z drukarki. Treść, która by się nie zmieściła, jest ucinana już
+   na ekranie zamiast zaskakiwać na papierze. */
+.print-page.portrait {
+  width: 210mm;
+  height: 297mm;
+  padding: 12mm;
+}
+
+@media print {
+  /* Wszystkie arkusze są pionowe, więc cały wydruk ma jedną orientację.
+     Margines strony jest celowo niezerowy: Safari/WebKit i wiele drukarek
+     i tak dokłada własne marginesy, a arkusz o pełnej wysokości kartki
+     przelewał się wtedy o ułamek milimetra i tworzył pustą stronę po
+     każdym arkuszu. */
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: white !important;
+  }
+
+  .print-surface {
+    background: white !important;
+    padding: 0 !important;
+  }
+
+  .print-pages {
+    display: block !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+
+  /* Wrapper arkusza to jednostka łamania stron. Bez sztywnej wysokości i
+     bez overflow:hidden - oba psuły paginację w WebKit. */
+  .scaled-page-outer {
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    break-after: page;
+    break-inside: avoid;
+  }
+  /* :last-of-type, nie :last-child - ostatnim dzieckiem kontenera jest
+     ukryta podpowiedź <p class="no-print">. */
+  .print-pages > .scaled-page-outer:last-of-type {
+    break-after: auto;
+  }
+
+  /* Ramki skalowania podglądu nie mogą narzucać wymiarów ani transformów. */
+  .scaled-page-frame,
+  .scaled-page-inner {
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    transform: none !important;
+    overflow: visible !important;
+  }
+
+  /* Tryb dyżuru: na papier idzie sam dziennik z podsumowaniem doby.
+     Ekran dyżuru jest kolumną o wysokości okna z własnym przewijaniem,
+     więc do druku trzeba zdjąć z niego wysokość i przewijanie, inaczej
+     drukarka dostaje tylko pierwszy ekran listy. */
+  .duty-screen,
+  .duty-print-area {
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .duty-print-area,
+  .duty-print-area * {
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Arkusz zaprojektowany na 210x297mm jest pomniejszany przez zoom do
+     ~193x273mm, czyli mieści się w obszarze drukowalnym (194x281mm przy
+     marginesie 8mm) z zapasem na niedokładności drukarki. Zoom (a nie
+     transform) wpływa na układ, więc paginacja liczy prawdziwe wymiary
+     - działa w Chrome, Safari i Firefoxie. */
+  .print-page {
+    box-shadow: none !important;
+    margin: 0 !important;
+    zoom: 0.92;
+  }
+}
