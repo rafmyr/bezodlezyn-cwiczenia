@@ -1,4 +1,4 @@
-import { Analytics } from '@vercel/analytics/next'
+import { SafeAnalytics } from '@/components/analytics'
 import type { Metadata, Viewport } from 'next'
 import {
   LegacyBrowserDetect,
@@ -48,7 +48,7 @@ export default function RootLayout({
       <body className="antialiased">
         <LegacyBrowserNotice />
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        {process.env.NODE_ENV === 'production' && <SafeAnalytics />}
       </body>
     </html>
   )

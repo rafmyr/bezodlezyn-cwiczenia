@@ -37,7 +37,7 @@ export function k3Program(): Program {
     side,
     dosage: dose({ reps: 10 + i, sets: 2, breath: i % 2 ? "Polecenie oddechowe własne (tekst próbny)" : "", rest: 30, tempo: i % 3 === 0 ? "wolno" : "srednio", advice: ADVICE_80[i] }),
   });
-  p.meta = { ...p.meta, label: "J.K.", clinic: "Gabinet fizjoterapii, ul. Długa 12", startDate: "2026-12-01", validUntil: "2026-12-15", weekdays: [0, 1, 2, 3, 4] };
+  p.meta = { ...p.meta, label: "Pacjent przykładowy", clinic: "Gabinet przykładowy", startDate: "2026-12-01", validUntil: "2026-12-15", weekdays: [0, 1, 2, 3, 4] };
   p.items = [
     lib("c001", "poranna", 0, "lewa"),
     lib("c002", "poranna", 1, "prawa"),
