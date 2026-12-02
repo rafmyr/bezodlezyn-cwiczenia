@@ -263,6 +263,7 @@ export const S = {
     range: "Obowiązuje",
     rangeValue: (from: string, to: string) => `${from} do ${to}`,
     weekdays: "Dni",
+    allWeek: "codziennie",
     session: "Sesja",
     time: "Godzina",
     exercises: "Ćwiczenia",

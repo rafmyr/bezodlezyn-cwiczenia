@@ -4,6 +4,7 @@ import { useEffect, useReducer } from "react"
 import { ArrowLeft, Pause, Play, Repeat } from "lucide-react"
 import { ExerciseFrame } from "@/components/exercise-frame"
 import { Button } from "@/components/ui/button"
+import { UiIcon } from "@/components/ui-icon"
 import { doseParts, exerciseOf, itemInstruction, itemName, itemVariantLabel } from "@/lib/format"
 import { TEMPO_MS, initialRhythm, rhythmReducer } from "@/lib/rhythm"
 import { SHOW_SECONDARY_ANSWERS } from "@/lib/patient-config"
@@ -118,6 +119,12 @@ export function ExercisePlayer({
         )}
 
         {instruction && <p className="text-lg leading-8 text-foreground text-pretty">{instruction}</p>}
+        {ex?.safety && (
+          <p className="flex items-start gap-2 rounded-xl border border-warning-border bg-warning p-3 text-base leading-6 text-warning-foreground">
+            <UiIcon name="ostrzezenie" className="mt-1 size-4 shrink-0" />
+            {ex.safety}
+          </p>
+        )}
 
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 rounded-xl bg-muted/60 p-4 text-base">
           {rows.map(([k, v]) => (

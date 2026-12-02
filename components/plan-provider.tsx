@@ -107,6 +107,12 @@ export function PlanProvider({ children }: { children: React.ReactNode }) {
     if (!hydrated.current) return
     setSaveState((s) => (s === "failed" ? s : "saving"))
     const t = setTimeout(() => {
+      // Pusty program nie trafia na dysk, gdy nic tam nie było: po "Wyczyść
+      // urządzenie" i przy pierwszym wejściu urządzenie zostaje bez śladu (K8).
+      if (state.plan.items.length === 0 && loadFromStorage() === null) {
+        setSaveState("saved")
+        return
+      }
       setSaveState(saveToStorage(state.plan) ? "saved" : "failed")
     }, 500)
     return () => clearTimeout(t)

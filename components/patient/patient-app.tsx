@@ -82,7 +82,6 @@ export function PatientApp() {
       showToast({ message: S.patient.saved[value] })
       if (running.index + 1 < s.items.length) {
         setRunning({ session: s.session, index: running.index + 1 })
-        window.scrollTo({ top: 0 })
       } else {
         setRunning(null)
         setFinished(true)
@@ -149,6 +148,7 @@ export function PatientApp() {
         </section>
       ) : running && runningSession && runningItem ? (
         <ExercisePlayer
+          key={runningItem.id}
           item={runningItem}
           index={running.index}
           total={runningSession.items.length}
@@ -255,7 +255,9 @@ function TodayView({
   entries: Parameters<typeof sessionProgress>[1]
   onStart: (session: SessionId) => void
 }) {
-  const active = isProgramDay(plan, today)
+  // Po terminie "ważny do" panel tylko ostrzega (baner u góry), sesje zostają dostępne.
+  const expired = today > plan.meta.validUntil
+  const active = expired ? isProgramDay({ ...plan, meta: { ...plan.meta, validUntil: today } }, today) : isProgramDay(plan, today)
   return (
     <section className="flex min-h-0 flex-1 flex-col overflow-y-auto">
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-3 px-4 py-4">

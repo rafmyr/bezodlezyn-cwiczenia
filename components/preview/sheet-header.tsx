@@ -5,7 +5,7 @@ import type { Program } from "@/lib/types"
 // Wspólny nagłówek stron wydruku: oznaczenie, gabinet, daty, dni tygodnia.
 export function SheetHeader({ plan, title }: { plan: Program; title: string }) {
   const { meta } = plan
-  const days = meta.weekdays.length === 7 ? "pn-nd" : meta.weekdays.map((d) => WEEKDAY_SHORT[d]).join(", ")
+  const days = meta.weekdays.length === 7 ? S.print.allWeek : meta.weekdays.map((d) => WEEKDAY_SHORT[d]).join(", ")
   return (
     <div className="mb-3 border-b-2 border-black pb-2">
       <div className="flex items-start justify-between gap-4">

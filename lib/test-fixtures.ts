@@ -10,17 +10,17 @@ function dose(patch: Partial<Dosage>): Dosage {
   return { ...emptyDosage(), ...patch };
 }
 
-// Różne zdania z polskimi znakami, po 80 znaków: powtórzony tekst deflate
-// zwinąłby do zera, a pomiar K3 ma być uczciwy.
+// Tekst próbny, NIE kliniczny: różne zdania z polskimi znakami po 80 znaków.
+// Powtórzony tekst deflate zwinąłby do zera, a pomiar K3 ma być uczciwy.
 export const ADVICE_80 = [
-  "Ćwicz powoli, w zakresie bez bólu; po serii odpocznij i oddychaj spokojnie, nosem",
-  "Przed ćwiczeniem sprawdź ułożenie poduszki pod kolanem, a stopę oprzyj na wałku.",
-  "Jeśli ręka drętwieje, zmniejsz zakres ruchu o połowę i zgłoś to na następnej wizycie",
-  "Pilnuj, żeby łopatki zostały przy materacu; głowę trzymaj prosto, wzrok w sufit!",
-  "Wykonuj ruch płynnie, bez szarpnięć; w razie zmęczenia zrób przerwę dłuższą o minutę.",
-  "Opiekun asekuruje łokieć z boku łóżka, ale nie pomaga w ruchu, chyba że brakuje siły.",
-  "Gumę owiń dwa razy wokół dłoni; jeżeli skóra się zaczerwieni, użyj rękawiczki z bawełny.",
-  "Po ostatniej serii poleż chwilę na plecach i dopiero potem zmień pozycję z opiekunem.",
+  "Zalecenie próbne nr 1: tekst zastępczy, żółć, gęś, źdźbło; do uzupełnienia przez",
+  "Zalecenie próbne nr 2: inny tekst zastępczy z ąę i óź, wyłącznie do pomiaru linku",
+  "Zalecenie próbne nr 3: zdanie robocze, ćma, łąka, śnieg; nie jest treścią kliniczną",
+  "Zalecenie próbne nr 4: przykładowe słowa jabłko, żaba, kość, wąż i źrebię; pomiar K3",
+  "Zalecenie próbne nr 5: tekst do testu długości, piękny dzień, chłodny wiatr, łódź ok",
+  "Zalecenie próbne nr 6: dowolne zdanie bez znaczenia, gżegżółka, źródło, ćwierć, pąk",
+  "Zalecenie próbne nr 7: zastępczy opis 80 znaków, zielona trawa, młyn, sól i księżyc",
+  "Zalecenie próbne nr 8: ostatni tekst próbny, niebo, chmura, deszcz, tęcza, mgła, oś"
 ].map((t) => t.slice(0, 80));
 
 /** Program z kryterium K3: 3 sesje, 8 ćwiczeń, zalecenia po 80 znaków, 1 karta własna. */
@@ -33,9 +33,9 @@ export function k3Program(): Program {
     session,
     exerciseId,
     version: exerciseId === "c003" ? 2 : 1,
-    variant: "czynne",
+    variant: exerciseId === "c004" ? "oddechowe" : "czynne",
     side,
-    dosage: dose({ reps: 10 + i, sets: 2, breath: i % 2 ? "Wydech przy ruchu, wdech przy powrocie" : "", rest: 30, tempo: i % 3 === 0 ? "wolno" : "srednio", advice: ADVICE_80[i] }),
+    dosage: dose({ reps: 10 + i, sets: 2, breath: i % 2 ? "Polecenie oddechowe własne (tekst próbny)" : "", rest: 30, tempo: i % 3 === 0 ? "wolno" : "srednio", advice: ADVICE_80[i] }),
   });
   p.meta = { ...p.meta, label: "J.K.", clinic: "Gabinet fizjoterapii, ul. Długa 12", startDate: "2026-12-01", validUntil: "2026-12-15", weekdays: [0, 1, 2, 3, 4] };
   p.items = [
@@ -50,8 +50,8 @@ export function k3Program(): Program {
       id: idGen(),
       kind: "custom",
       session: "wieczorna",
-      name: "Unoszenie bioder z wałkiem",
-      description: "Leżąc na plecach, ugnij nogi i powoli unieś biodra na kilka centymetrów. Wróć bez opadania.",
+      name: "Ćwiczenie własne (próbne)",
+      description: "Opis wykonania próbny, do uzupełnienia przez fizjoterapeutę.",
       dosage: dose({ reps: 8, sets: 3, rest: 1, restUnit: "min", tempo: "wolno", advice: ADVICE_80[7] }),
     },
   ];
