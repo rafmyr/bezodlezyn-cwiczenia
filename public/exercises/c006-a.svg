@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="Rysunek zastępczy c006 A">
+<rect x="1" y="1" width="318" height="198" rx="10" fill="#ffffff" stroke="#d4d4d4" stroke-width="2"/>
+<rect x="30" y="140" width="260" height="14" rx="4" fill="#e5e5e5"/><line x1="180.0" y1="120.0" x2="279.0" y2="133.9" stroke="#a3a3a3" stroke-width="14" stroke-linecap="round"/><line x1="180.0" y1="116.0" x2="80.4" y2="107.3" stroke="#262626" stroke-width="16" stroke-linecap="round"/><line x1="180.0" y1="116.0" x2="80.4" y2="107.3" stroke="#fff" stroke-width="10" stroke-linecap="round"/><line x1="80.4" y1="107.3" x2="74.4" y2="106.8" stroke="#262626" stroke-width="12" stroke-linecap="round"/><line x1="80.4" y1="107.3" x2="74.4" y2="106.8" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="59.5" cy="105.5" r="15" fill="#fff" stroke="#262626" stroke-width="3"/>
+<text x="14" y="26" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#525252">Rysunek zastępczy</text>
+<text x="306" y="26" text-anchor="end" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#525252">A</text>
+<text x="14" y="188" font-family="system-ui, sans-serif" font-size="11" fill="#737373">c006</text>
+</svg>
