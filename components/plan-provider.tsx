@@ -5,10 +5,13 @@ import { nanoid } from "nanoid"
 import type { Program as Plan } from "@/lib/types"
 import { createEmptyProgram, programReducer, type ProgramAction as PlanAction, type UiAction } from "@/lib/programReducer"
 import {
+  clearDraftBackup,
   clearStorage,
   exportProgram,
   formatSavedTime,
+  loadDraftBackup,
   loadFromStorage,
+  MAX_IMPORT_FILE_BYTES,
   parseImportedProgram,
   saveToStorage,
 } from "@/lib/storage"
@@ -35,6 +38,9 @@ interface PlanContextValue {
   loadFile: (file: File) => void
   /** Podmienia cały plan (import z pliku albo z linku). Zapis idzie autozapisem. */
   replacePlan: (plan: Plan) => void
+  /** Na urządzeniu leży szkic odłożony przy przyjęciu programu z linku. */
+  hasDraftBackup: boolean
+  restoreDraft: () => void
   importError: string | null
   clearImportError: () => void
   saveState: SaveState
@@ -145,6 +151,20 @@ export function PlanProvider({ children }: { children: React.ReactNode }) {
 
   const save = useCallback(() => exportProgram(state.plan), [state.plan])
 
+  const [draftBackup, setDraftBackup] = useState<Plan | null>(null)
+  useEffect(() => {
+    setDraftBackup(loadDraftBackup())
+  }, [state.plan.source])
+
+  const restoreDraft = useCallback(() => {
+    const draft = loadDraftBackup()
+    if (!draft) return
+    dispatch({ type: "IMPORT_PROGRAM", program: draft })
+    clearDraftBackup()
+    setDraftBackup(null)
+    setRestorable(null)
+  }, [dispatch])
+
   const replacePlan = useCallback(
     (next: Plan) => {
       dispatch({ type: "IMPORT_PROGRAM", program: next })
@@ -156,6 +176,12 @@ export function PlanProvider({ children }: { children: React.ReactNode }) {
 
   const loadFile = useCallback(
     (file: File) => {
+      // Prawdziwy program to kilkadziesiąt KB; większy plik to pomyłka albo
+      // próba zablokowania walidacji, więc nie wczytujemy go wcale.
+      if (file.size > MAX_IMPORT_FILE_BYTES) {
+        setImportError(S.importErrors.tooLarge)
+        return
+      }
       const reader = new FileReader()
       reader.onload = () => {
         const result = parseImportedProgram(String(reader.result))
@@ -187,6 +213,8 @@ export function PlanProvider({ children }: { children: React.ReactNode }) {
     save,
     loadFile,
     replacePlan,
+    hasDraftBackup: draftBackup !== null,
+    restoreDraft,
     importError,
     clearImportError: () => setImportError(null),
     saveState,

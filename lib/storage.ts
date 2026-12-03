@@ -5,8 +5,12 @@ import { S } from "./strings.pl"
 // Klucze własne (nie Karty): na localhost obie aplikacje dzielą origin.
 export const STORAGE_KEY = "pc.program.v1"
 export const PREVIEW_FIT_KEY = "pc.preview.fit"
+/** Szkic edytora odłożony na bok, gdy na tym urządzeniu przyjęto program z linku. */
+export const DRAFT_BACKUP_KEY = "pc.draft.backup.v1"
 /** Wszystkie klucze aplikacji w localStorage; czyszczenie urządzenia usuwa każdy z nich. */
-export const APP_STORAGE_KEYS = [STORAGE_KEY, PREVIEW_FIT_KEY]
+export const APP_STORAGE_KEYS = [STORAGE_KEY, PREVIEW_FIT_KEY, DRAFT_BACKUP_KEY]
+/** Górna granica pliku programu przy wczytywaniu (2 MB). */
+export const MAX_IMPORT_FILE_BYTES = 2 * 1024 * 1024
 
 // Po "Wyczyść urządzenie" autozapis nie może przywrócić programu, zanim
 // strona się przeładuje.
@@ -42,7 +46,48 @@ export function saveToStorage(program: Program): boolean {
 export function clearStorage(): void {
   if (typeof window === "undefined") return
   try {
-    for (const key of APP_STORAGE_KEYS) window.localStorage.removeItem(key)
+    // Odłożony szkic zostaje: "Nowy program" na cudzym planie nie może go skasować.
+    // Całe urządzenie czyści `clearDevice` z `APP_STORAGE_KEYS`.
+    for (const key of APP_STORAGE_KEYS) {
+      if (key !== DRAFT_BACKUP_KEY) window.localStorage.removeItem(key)
+    }
+  } catch {
+    // ignore
+  }
+}
+
+/**
+ * Odkłada własny szkic przed przyjęciem programu z linku: fizjoterapeuta,
+ * który sprawdza link na swoim urządzeniu, nie traci pracy. Program z linku
+ * (z `source`) nigdy nie jest szkicem, więc go nie odkładamy.
+ */
+export function backupDraft(program: Program): boolean {
+  if (typeof window === "undefined" || locked) return false
+  if (program.source || program.items.length === 0) return false
+  try {
+    window.localStorage.setItem(DRAFT_BACKUP_KEY, JSON.stringify(program))
+    return true
+  } catch {
+    return false
+  }
+}
+
+export function loadDraftBackup(): Program | null {
+  if (typeof window === "undefined") return null
+  try {
+    const raw = window.localStorage.getItem(DRAFT_BACKUP_KEY)
+    if (!raw) return null
+    const result = parseProgramJson(raw)
+    return result.ok && !result.program.source ? result.program : null
+  } catch {
+    return null
+  }
+}
+
+export function clearDraftBackup(): void {
+  if (typeof window === "undefined") return
+  try {
+    window.localStorage.removeItem(DRAFT_BACKUP_KEY)
   } catch {
     // ignore
   }

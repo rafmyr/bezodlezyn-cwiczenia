@@ -9,7 +9,7 @@ import type { ShareImportState } from "@/components/use-share-import"
 import type { Program as Plan } from "@/lib/types"
 import { PATIENT_PATH, codeMatches, planHasPositions, shareSummary } from "@/lib/share"
 import { formatKey } from "@/lib/dates"
-import { saveToStorage } from "@/lib/storage"
+import { backupDraft, saveToStorage } from "@/lib/storage"
 import { S } from "@/lib/strings.pl"
 import { cn } from "@/lib/utils"
 
@@ -95,6 +95,7 @@ function ImportReady({
     // panelu pacjenta i debounce nie zdążyłby zapisać planu. Gdy zapis się nie uda
     // (tryb prywatny, pełny magazyn), nie ruszamy się z miejsca: po przejściu na
     // /pacjent program przepadłby bez śladu, a odbiorca zobaczyłby "Brak planu".
+    backupDraft(plan)
     if (!saveToStorage(received)) {
       showToast({ message: S.share.importFailed })
       return
