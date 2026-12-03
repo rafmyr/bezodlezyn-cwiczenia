@@ -29,6 +29,9 @@ jobs:
       - name: Zależności
         run: pnpm install --frozen-lockfile
 
+      - name: Podatności (zależności produkcyjne)
+        run: pnpm audit --prod --audit-level high
+
       - name: Typy (tsc)
         run: pnpm exec tsc --noEmit
 

@@ -10,7 +10,6 @@ export const metadata: Metadata = {
   title: 'Program ćwiczeń',
   description:
     'Narzędzie do układania programu ćwiczeń dla pacjenta leżącego lub na wózku i przekazania go kodem QR, wydrukiem albo plikiem.',
-  generator: 'v0.app',
   manifest: '/manifest.webmanifest',
   // Panel pacjenta bywa dodany do ekranu początkowego i ma się otwierać
   // na pełnym ekranie. Pasek stanu zostaje jasny, jak tło aplikacji.

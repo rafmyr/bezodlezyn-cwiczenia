@@ -422,6 +422,7 @@ export const S = {
     readOnlyPatient: "Panel pacjenta",
     readOnlyPreview: "Podgląd i wydruk",
     readOnlyNewPlan: "Nowy program",
+    readOnlyRestoreDraft: "Wróć do mojego szkicu",
 
     errorTitle: "Nie udało się wczytać programu",
     errorFormat: "Link jest uszkodzony lub niepełny.",
@@ -446,6 +447,7 @@ export const S = {
     "invalid-json": "Nie udało się odczytać pliku: to nie jest poprawny plik JSON.",
     schema: "Plik nie jest programem z tej aplikacji albo pochodzi z innej wersji.",
     read: "Nie udało się odczytać pliku.",
+    tooLarge: "Plik jest za duży, żeby był programem z tej aplikacji.",
   },
 
   mobile: {

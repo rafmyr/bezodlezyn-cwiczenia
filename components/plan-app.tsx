@@ -62,6 +62,8 @@ export function PlanApp() {
     clearImportError,
     saveState,
     showToast,
+    hasDraftBackup,
+    restoreDraft,
   } = usePlan()
   const [step, setStep] = useState<StepId>(1)
   const [view, setView] = useState<"edit" | "preview">("edit")
@@ -306,6 +308,7 @@ export function PlanApp() {
               window.scrollTo({ top: 0 })
             }}
             onNewPlan={handleNewPlan}
+            onRestoreDraft={hasDraftBackup ? restoreDraft : undefined}
           />
           <PreviewView />
         </>
@@ -468,12 +471,14 @@ function ReadOnlyBanner({
   onDuty,
   onPreview,
   onNewPlan,
+  onRestoreDraft,
 }: {
   source: PlanSource
   preparedBy: string
   onDuty: () => void
   onPreview: () => void
   onNewPlan: () => void
+  onRestoreDraft?: () => void
 }) {
   const who = preparedBy.trim() || S.share.readOnlyAuthorFallback
   const when = formatDMY(new Date(source.receivedAt))
@@ -492,6 +497,11 @@ function ReadOnlyBanner({
             <IconEye />
             {S.share.readOnlyPreview}
           </Button>
+          {onRestoreDraft && (
+            <Button variant="outline" className="min-h-11 px-3" onClick={onRestoreDraft}>
+              {S.share.readOnlyRestoreDraft}
+            </Button>
+          )}
           <Button variant="ghost" className="min-h-11 px-3" onClick={onNewPlan}>
             {S.share.readOnlyNewPlan}
           </Button>
